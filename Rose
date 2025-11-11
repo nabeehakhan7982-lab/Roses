@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growing Roses</title>
+<style>
+  body {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .rose {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    animation: growStem 3s ease-out forwards;
+  }
+
+  .stem {
+    position: absolute;
+    bottom: 0;
+    width: 2px;
+    height: 0;
+    background: green;
+    animation: growStem 3s ease-out forwards;
+  }
+
+  .petal {
+    position: absolute;
+    bottom: 100%;
+    width: 20px;
+    height: 20px;
+    background: crimson;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0);
+    animation: bloom 2s 3s ease-out forwards;
+  }
+
+  @keyframes growStem {
+    to { height: 150px; }
+  }
+
+  @keyframes bloom {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="rose">
+    <div class="stem"></div>
+    <div class="petal"></div>
+  </div>
+</body>
+</html> 
